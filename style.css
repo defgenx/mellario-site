@@ -5,3 +5,4 @@ a{color:#3f4aa3}nav{margin-bottom:2rem;display:flex;gap:1.2rem;flex-wrap:wrap}
 nav{border-bottom:3px solid #ffc531;padding-bottom:1rem}
 /* English unless the address ends in #fr. */
 #fr{display:none}#fr:target{display:block}main:has(#fr:target) #en{display:none}
+.give{display:inline-block;background:#ffc531;color:#15183a;font-weight:700;text-decoration:none;padding:.75rem 1.25rem;border-radius:.4rem}.give:hover,.give:focus{background:#ffd566}
