@@ -107,3 +107,13 @@ footer span:first-child{margin-right:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .swarm{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* The bee around the title: right in front of the cell, back left behind it. Two copies, one seen at a time. */
+.lap{animation:lap-x 2.1s cubic-bezier(.37,0,.63,1) infinite alternate,lap-near 4.2s step-end infinite}
+.lap.far{animation-name:lap-x,lap-far}
+.lap-y{animation:lap-y 2.1s cubic-bezier(.37,0,.63,1) -1.05s infinite alternate}
+@keyframes lap-x{from{transform:translateX(-178px)}to{transform:translateX(178px)}}
+@keyframes lap-y{from{transform:translateY(-52px)}to{transform:translateY(52px)}}
+@keyframes lap-near{0%{opacity:1}50%,to{opacity:0}}
+@keyframes lap-far{0%{opacity:0}50%,to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lap,.lap-y{animation:none}.lap{transform:translate(120px,-120px)}.lap.far{display:none}}
