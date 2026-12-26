@@ -3,7 +3,7 @@ const $ = (q) => document.querySelector(q)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const french = () => location.hash === '#fr'
 
-const hero = $('.hero'), canvas = $('.hero canvas'), ink = canvas.getContext('2d'), ground = $('.ground'), drop = $('.drop')
+const hero = $('.hero'), canvas = $('.hero canvas'), ink = canvas.getContext('2d'), ground = $('.ground')
 const between = (a, b) => a + Math.random() * (b - a)
 const PETALS = ['#ffffff', '#c2559a', '#8f7fe0', '#ff8f5a', '#ffffff', '#5b8fe0']
 const flowers = [], bees = []
@@ -43,14 +43,12 @@ function home(b, now) {
   trips++
   honey()
   decide(b, now)
-  // Every fourth load of honey, the drop ripens into one more bee.
+  // Every fourth load of honey, the cell lets out one more bee.
   if (trips % 4 === 0 && bees.length < 22) ripen()
 }
 function ripen() {
-  drop.style.transform = 'scale(0)'
   const d = door()
   bee(d.x, d.y + 20 * d.u)
-  setTimeout(() => (drop.style.transform = ''), 900)
 }
 
 function step(b, now, dt) {

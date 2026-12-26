@@ -1,4 +1,4 @@
-// The swarm: draws shapes in the sky, keeps to the margins while you read, comes back around the jar at night.
+// The swarm: draws shapes in the sky, leaves while you read, comes back around the jar at night.
 // Strict, so that the functions below stay in this block: meadow.js has some of the same name.
 'use strict'
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -79,7 +79,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const beside = W >= 900, top = (beside ? bar : say).getBoundingClientRect().bottom, room = title.getBoundingClientRect().top - top
       if (room > 110) { const size = Math.min(room * 0.92, beside ? W * 0.3 : W * 0.8); return { name: 'sky', x: beside ? W * 0.77 : W / 2, y: top + room / 2, size, spots: shapes[turn % shapes.length] } }
     }
-    return { name: 'margins' }
+    return { name: 'away' }
   }
   const next = () => { turn++; turned = performance.now(); burst = 1 }
 
@@ -97,8 +97,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let tx, ty
       if (at.spots) { const s = at.spots[b.i % at.spots.length]; tx = at.x + s[0] * at.size * breath; ty = at.y + s[1] * at.size * breath }
       else {
-        const side = b.i % 2 ? 1 : -1, seen = b.i < 12
-        tx = side > 0 ? W - (seen ? W * 0.025 : -60) : seen ? W * 0.025 : -60
+        tx = b.i % 2 ? W + 60 : -60
         ty = H * (0.5 + 0.45 * Math.sin(now / (2600 + b.i * 90) + b.phase))
       }
       // Each one leaves a little after the one before it.

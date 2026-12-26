@@ -18,7 +18,7 @@ section[lang]{scroll-margin-top:12rem}
 
 .bar{display:flex;align-items:center;gap:1.5rem;padding:1.1rem var(--gut)}
 .bar .home{display:flex;align-items:center;gap:.6rem;margin-right:auto;font:1.9rem/1 Stencil,Atkinson,sans-serif;text-decoration:none}
-.bar .home svg{width:2.4rem;height:2.4rem}
+.bar .home svg{overflow:visible;width:2.4rem;height:2.4rem}
 .bar a{padding:.5rem 0}
 
 .go{display:inline-flex;align-items:center;min-height:3.25rem;padding:.7rem 1.5rem;border:0;border-radius:.5rem;background:var(--pollen);color:var(--ink);font:700 1.1rem/1.2 Atkinson,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
@@ -35,7 +35,9 @@ section[lang]{scroll-margin-top:12rem}
 .title{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:21%;margin:0}
 .title svg{width:min(100%,130svh);overflow:visible}
 .title text{font-family:Stencil,Atkinson,sans-serif;fill:var(--ink)}
-.drop{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+/* The drop swells, hangs, lets go, and starts again: the same turn as in the app. */
+.drop{transform-box:fill-box;transform-origin:50% 0;animation:drop 1.8s linear infinite}
+@keyframes drop{0%{transform:scale(.2);opacity:1}30%,45%{transform:none}58%{transform:translateY(16px)}72%{transform:translateY(64px)}86%{transform:translateY(147px);opacity:1}98%,to{transform:translateY(222px);opacity:0}}
 .yard{position:absolute;z-index:1;right:var(--gut);bottom:7%;display:flex;align-items:flex-end;gap:clamp(.4rem,1.6vw,1.6rem);pointer-events:none}
 .yard svg{width:clamp(3.6rem,8.5vw,8.5rem)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
@@ -104,16 +106,6 @@ footer span:first-child{margin-right:auto}
 .text ul{padding-left:1.2rem;margin:.6rem 0}.text li{margin:.6rem 0}.text code{background:#e6e9f7;padding:.1em .3em;border-radius:.25em}
 .head{background:var(--sky);border-bottom:.5rem solid var(--grass)}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .swarm{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-
-/* The bee around the title: right in front of the cell, back left behind it. Two copies, one seen at a time. */
-.lap{animation:lap-x 2.1s cubic-bezier(.37,0,.63,1) infinite alternate,lap-near 4.2s step-end infinite}
-.lap.far{animation-name:lap-x,lap-far}
-.lap-y{animation:lap-y 2.1s cubic-bezier(.37,0,.63,1) -1.05s infinite alternate}
-@keyframes lap-x{from{transform:translateX(-178px)}to{transform:translateX(178px)}}
-@keyframes lap-y{from{transform:translateY(-52px)}to{transform:translateY(52px)}}
-@keyframes lap-near{0%{opacity:1}50%,to{opacity:0}}
-@keyframes lap-far{0%{opacity:0}50%,to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.lap,.lap-y{animation:none}.lap{transform:translate(120px,-120px)}.lap.far{display:none}}
